@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ableton-live-mcp"
+version = "1.0.0"
+description = "MCP Server for AI-powered Ableton Live control — 100+ tools for transport, tracks, clips, MIDI, devices, mixing, and more."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "João Vitor Balzer" },
+]
+keywords = ["ableton", "mcp", "music", "ai", "midi", "daw", "production"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Sound/Audio :: MIDI",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "mcp>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/joaobalzer/ableton-live-mcp"
+Repository = "https://github.com/joaobalzer/ableton-live-mcp"
+Issues = "https://github.com/joaobalzer/ableton-live-mcp/issues"
+
+[project.scripts]
+ableton-live-mcp = "ableton_live_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ableton_live_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]

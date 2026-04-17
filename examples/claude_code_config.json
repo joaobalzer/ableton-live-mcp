@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "AbletonLiveMCP": {
+      "command": "uvx",
+      "args": ["ableton-live-mcp"],
+      "env": {}
+    }
+  }
+}
